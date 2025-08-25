@@ -1,0 +1,621 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2709
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!DOCTYPE html>\
+<html lang="es">\
+<head>\
+<meta charset="utf-8" />\
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />\
+<title>Aplicaci\'f3n de P\'f3liza</title>\
+<meta name="theme-color" content="#0a2a6b" />\
+<link rel="manifest" id="dynamic-manifest">\
+<style>\
+  :root\{\
+    --primary:#0a2a6b;   /* tono corporativo estilo Experior (sin mencionarlo) */\
+    --accent:#d61f2d;\
+    --bg:#f1f5f9;\
+    --card:#ffffff;\
+    --muted:#6b7280;\
+    --ring:#e5e7eb;\
+    --ok:#16a34a;\
+    --warn:#b45309;\
+    --error:#dc2626;\
+    --shadow:0 10px 25px rgba(2,6,23,.08);\
+    --radius:18px;\
+  \}\
+  *\{box-sizing:border-box\}\
+  body\{margin:0;background:var(--bg);color:#111;font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif\}\
+  header\{\
+    position:sticky;top:0;z-index:50;\
+    background:linear-gradient(90deg,var(--primary),#143a8f);\
+    color:#fff;padding:14px 20px;box-shadow:var(--shadow)\
+  \}\
+  .wrap\{max-width:980px;margin:24px auto;padding:0 16px\}\
+  .card\{\
+    background:var(--card); border:1px solid var(--ring);\
+    border-radius:var(--radius); box-shadow:var(--shadow);\
+    padding:22px; margin:18px 0;\
+  \}\
+  h1\{font-size:24px;margin:0\}\
+  .subtitle\{opacity:.9;margin-top:6px;font-size:14px\}\
+  .lang-toggle\{\
+    display:flex;gap:8px;align-items:center;justify-content:flex-end\
+  \}\
+  .btn\{\
+    appearance:none;border:none;border-radius:12px;padding:10px 14px;cursor:pointer;font-weight:600\
+  \}\
+  .btn.primary\{background:var(--primary);color:#fff\}\
+  .btn.secondary\{background:#fff;border:1px solid var(--ring);color:#111\}\
+  .btn.ghost\{background:transparent;border:1px solid var(--ring);color:#111\}\
+  .grid\{\
+    display:grid;gap:14px;\
+    grid-template-columns:repeat(12,1fr);\
+  \}\
+  .col-12\{grid-column:span 12\}\
+  .col-6\{grid-column:span 12\}\
+  .col-4\{grid-column:span 12\}\
+  .col-3\{grid-column:span 12\}\
+  @media(min-width:760px)\{\
+    .col-6\{grid-column:span 6\}\
+    .col-4\{grid-column:span 4\}\
+    .col-3\{grid-column:span 3\}\
+  \}\
+  label\{display:block;font-size:13px;font-weight:600;margin:2px 2px 8px\}\
+  .hint\{font-size:12px;color:var(--muted);margin-top:4px\}\
+  input[type="text"], input[type="email"], input[type="tel"], input[type="number"], textarea, select\{\
+    width:100%;padding:12px 12px;border:1px solid var(--ring);border-radius:12px;background:#fff;font-size:15px;outline:none\
+  \}\
+  textarea\{min-height:84px;resize:vertical\}\
+  .row\{display:flex;gap:12px\}\
+  .pill\{font-size:12px;background:#eef2ff;color:#1e40af;border:1px solid #e0e7ff;padding:4px 8px;border-radius:999px\}\
+  .files\{\
+    border:1.5px dashed #cbd5e1;border-radius:12px;padding:16px;text-align:center;background:#f8fafc\
+  \}\
+  .files input\{display:none\}\
+  .files .drop\{font-size:14px\}\
+  .file-list\{margin-top:10px;text-align:left\}\
+  .file-item\{display:flex;justify-content:space-between;align-items:center;border:1px solid #e5e7eb;border-radius:10px;padding:8px;margin:6px 0;background:#fff\}\
+  .file-item small\{color:var(--muted)\}\
+  .badge\{font-size:11px;padding:2px 6px;border-radius:999px;background:#f1f5f9;border:1px solid #e5e7eb\}\
+  .divider\{height:1px;background:#e5e7eb;margin:10px 0\}\
+  .consent\{display:flex;gap:10px;align-items:flex-start\}\
+  .success\{\
+    border-left:5px solid var(--ok);background:#ecfdf5;padding:12px;border-radius:12px;margin-top:8px;display:none\
+  \}\
+  .error\{\
+    border-left:5px solid var(--error);background:#fef2f2;padding:12px;border-radius:12px;margin-top:8px;display:none\
+  \}\
+  .note\{font-size:12px;color:#334155\}\
+  footer\{color:#64748b;font-size:12px;text-align:center;margin:28px 0\}\
+  .captcha\{\
+    display:flex;gap:10px;align-items:center\
+  \}\
+  .sticky-actions\{\
+    position:sticky;bottom:0;background:linear-gradient(180deg, rgba(241,245,249,0), rgba(241,245,249,1) 40%);padding-top:12px\
+  \}\
+</style>\
+</head>\
+<body>\
+<header>\
+  <div class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:12px;">\
+    <div>\
+      <h1 id="t_title">Life Insurance Application</h1>\
+      <div class="subtitle" id="t_subtitle">Complete all required fields. Use N/A if a field does not apply.</div>\
+    </div>\
+    <div class="lang-toggle">\
+      <span class="pill" id="t_lang_label">Language</span>\
+      <button class="btn secondary" id="langBtn" type="button">ES / EN</button>\
+    </div>\
+  </div>\
+</header>\
+\
+<main class="wrap">\
+  <form id="appForm" class="card" novalidate>\
+    <div class="grid">\
+      <!-- Identidad -->\
+      <div class="col-6">\
+        <label id="l_first">Nombre(s) (igual que en tu ID) \'95 Please provide your full name as it appears on your ID.</label>\
+        <input required type="text" name="first_names" placeholder="John Alexander" />\
+      </div>\
+      <div class="col-6">\
+        <label id="l_last">Apellido(s) (igual que en tu ID) \'95 Please provide your last name as it appears on your ID.</label>\
+        <input required type="text" name="last_names" placeholder="Doe Smith" />\
+      </div>\
+\
+      <div class="col-6">\
+        <label id="l_phone">N\'famero de tel\'e9fono \'95 Please enter your phone number.</label>\
+        <input required type="tel" name="phone" placeholder="(555) 555-5555" />\
+        <div class="hint" id="h_phone">Formato sugerido: (555) 555-5555</div>\
+      </div>\
+\
+      <div class="col-6">\
+        <label id="l_dob">Fecha de nacimiento (MM/DD/YYYY) \'95 Please enter your date of birth in the format MM/DD/YYYY.</label>\
+        <input required type="text" name="dob" placeholder="MM/DD/YYYY" pattern="^(0[1-9]|1[0-2])\\/(0[1-9]|[12][0-9]|3[01])\\/(19|20)\\d\{2\}$" />\
+        <div class="hint">Ej.: 08/25/1990</div>\
+      </div>\
+\
+      <div class="col-6">\
+        <label id="l_license">N\'famero de licencia, estado de emisi\'f3n de la licencia \'95 Please provide your license number and the state where it was issued.</label>\
+        <input required type="text" name="license_and_state" placeholder="A1234567 - FL" />\
+      </div>\
+\
+      <div class="col-6">\
+        <label id="l_email">Correo Electr\'f3nico \'95 Please enter your email address.</label>\
+        <input required type="email" name="email" placeholder="you@example.com" />\
+      </div>\
+\
+      <div class="col-6">\
+        <label id="l_ssn">N\'famero de seguro social \'95 Please provide your Social Security number.</label>\
+        <input required type="text" name="ssn" placeholder="123-45-6789" />\
+        <div class="hint">Ingresa 9 d\'edgitos (puedes usar N/A si no aplica).</div>\
+      </div>\
+\
+      <div class="col-3">\
+        <label id="l_height">T\'fa altura (en pies) \'95 Please enter your height in feet.</label>\
+        <input required type="text" name="height_ft" placeholder="5'10&quot;" />\
+      </div>\
+      <div class="col-3">\
+        <label id="l_weight">T\'fa peso (en libras) \'95 Please enter your weight in pounds.</label>\
+        <input required type="number" inputmode="numeric" name="weight_lb" placeholder="170" min="1" />\
+      </div>\
+\
+      <div class="col-6">\
+        <label id="l_occ">Ocupaci\'f3n \'95 What is your occupation?</label>\
+        <input required type="text" name="occupation" placeholder="Sales Associate" />\
+      </div>\
+\
+      <div class="col-6">\
+        <label id="l_employer">T\'fa empleador \'95 Please provide the name of your employer.</label>\
+        <input required type="text" name="employer" placeholder="Company Inc." />\
+      </div>\
+\
+      <div class="col-6">\
+        <label id="l_industry">Industria en la cu\'e1l trabajas \'95 What industry do you work in?</label>\
+        <input required type="text" name="industry" placeholder="Retail / Technology / Healthcare" />\
+      </div>\
+\
+      <div class="col-6">\
+        <label id="l_tenure">Tiempo en su empleo por a\'f1o y meses \'95 Please state how long you have been employed at your current job in years and months.</label>\
+        <input required type="text" name="employment_time" placeholder="3 years 6 months" />\
+      </div>\
+\
+      <div class="col-6">\
+        <label id="l_income">Ingreso anual \'95 Please enter your annual income.</label>\
+        <input required type="text" name="annual_income" placeholder="$85,000" />\
+      </div>\
+\
+      <div class="col-6">\
+        <label id="l_status">Estatus legal \'95 Please select your legal status.</label>\
+        <select required name="legal_status">\
+          <option value="" disabled selected>Seleccione / Select</option>\
+          <option>Tax Id o pasaporte - Tax ID or passport</option>\
+          <option>Asilo pol\'edtico con permiso de trabajo - Political asylum with work permit</option>\
+          <option>Residente permanente - Permanent resident</option>\
+          <option>Ciudadano norteamericano - American citizen</option>\
+          <option>Otros</option>\
+        </select>\
+      </div>\
+\
+      <div class="col-12">\
+        <label id="l_nonus">Para no ciudadanos o residentes: Por favor, ingresa el n\'famero de identificaci\'f3n de tu pa\'eds o el n\'famero de tu pasaporte. \'95 For non-U.S. citizens or residents: Please enter your country\'92s identification number or passport number.</label>\
+        <input required type="text" name="non_us_id" placeholder="Passport/ID or N/A" />\
+      </div>\
+\
+      <div class="col-6">\
+        <label id="l_yearsusa">A\'f1os en USA \'95 How many years have you been in the USA?</label>\
+        <input required type="text" name="years_in_usa" placeholder="10" />\
+      </div>\
+\
+      <div class="col-6">\
+        <label id="l_homeowner">\'bfEres due\'f1o de casa? \'95 Are you a homeowner?</label>\
+        <select required name="homeowner">\
+          <option value="" disabled selected>Seleccione / Select</option>\
+          <option>S\'ed / Yes</option>\
+          <option>No / No</option>\
+        </select>\
+      </div>\
+\
+      <div class="col-12">\
+        <label id="l_address">Direcci\'f3n actual \'95 Please provide your current address.</label>\
+        <input required type="text" name="address" placeholder="Street, City, State, ZIP" />\
+      </div>\
+\
+      <div class="col-12">\
+        <label id="l_doctor">Nombre, Tel\'e9fono direcci\'f3n de tu medico primario o el ultimo medico que te hizo un chequeo. \'95 Please provide the name, phone number, and address of your primary doctor or the last doctor who conducted a check-up.</label>\
+        <input required type="text" name="doctor_info" placeholder="Dr. Jane Smith \'95 (555) 555-1234 \'95 123 Main St, Miami, FL" />\
+      </div>\
+\
+      <div class="col-6">\
+        <label id="l_lastcheck">Fecha de tu ultimo cheque m\'e9dico \'95 What was the date of your last medical check-up? (MM/DD/YYYY)</label>\
+        <input required type="text" name="last_check_date" placeholder="MM/DD/YYYY" pattern="^(0[1-9]|1[0-2])\\/(0[1-9]|[12][0-9]|3[01])\\/(19|20)\\d\{2\}$" />\
+      </div>\
+\
+      <div class="col-6">\
+        <label id="l_meds">Tomas alg\'fan medicamento? \'95 Are you currently taking any medications? Please specify.</label>\
+        <input required type="text" name="medications" placeholder="List or N/A" />\
+      </div>\
+\
+      <div class="col-12">\
+        <label id="l_conditions">Tienes alguna enfermedad o condici\'f3n? \'95 Do you have any illness or condition? Please specify.</label>\
+        <input required type="text" name="conditions" placeholder="List or N/A" />\
+      </div>\
+\
+      <!-- Beneficiarios (hasta 3) -->\
+      <div class="col-12"><div class="divider"></div></div>\
+      <div class="col-12"><strong id="t_beneficiaries">Beneficiarios (hasta 3)</strong> <span class="hint" id="t_ben_hint">A\'f1ade al menos uno (Required: at least 1)</span></div>\
+\
+      <!-- Beneficiario 1 -->\
+      <div class="col-6">\
+        <label id="l_b1_who">\'bfQui\'e9n ser\'eda el beneficiario de tu p\'f3liza? (1) \'95 Who would be the beneficiary? Name, last name, relationship, and where they live.</label>\
+        <input required type="text" name="beneficiary1_full" placeholder="Name Lastname, Relationship, City/State" />\
+      </div>\
+      <div class="col-3">\
+        <label id="l_b1_ssn">Social Security de beneficiario (1) \'95 Beneficiary SSN</label>\
+        <input required type="text" name="beneficiary1_ssn" placeholder="SSN or N/A" />\
+      </div>\
+      <div class="col-3">\
+        <label id="l_b1_dob">Fecha de nacimiento beneficiario (1) \'95 DOB (MM/DD/YYYY)</label>\
+        <input required type="text" name="beneficiary1_dob" placeholder="MM/DD/YYYY" pattern="^(0[1-9]|1[0-2])\\/(0[1-9]|[12][0-9]|3[01])\\/(19|20)\\d\{2\}$" />\
+      </div>\
+\
+      <!-- Beneficiario 2 -->\
+      <div class="col-6">\
+        <label id="l_b2_who">Beneficiario (2)</label>\
+        <input required type="text" name="beneficiary2_full" placeholder="Name Lastname, Relationship, City/State or N/A" />\
+      </div>\
+      <div class="col-3">\
+        <label id="l_b2_ssn">SSN beneficiario (2)</label>\
+        <input required type="text" name="beneficiary2_ssn" placeholder="SSN or N/A" />\
+      </div>\
+      <div class="col-3">\
+        <label id="l_b2_dob">DOB beneficiario (2)</label>\
+        <input required type="text" name="beneficiary2_dob" placeholder="MM/DD/YYYY or N/A" />\
+      </div>\
+\
+      <!-- Beneficiario 3 -->\
+      <div class="col-6">\
+        <label id="l_b3_who">Beneficiario (3)</label>\
+        <input required type="text" name="beneficiary3_full" placeholder="Name Lastname, Relationship, City/State or N/A" />\
+      </div>\
+      <div class="col-3">\
+        <label id="l_b3_ssn">SSN beneficiario (3)</label>\
+        <input required type="text" name="beneficiary3_ssn" placeholder="SSN or N/A" />\
+      </div>\
+      <div class="col-3">\
+        <label id="l_b3_dob">DOB beneficiario (3)</label>\
+        <input required type="text" name="beneficiary3_dob" placeholder="MM/DD/YYYY or N/A" />\
+      </div>\
+\
+      <div class="col-12"><div class="divider"></div></div>\
+\
+      <!-- Banco -->\
+      <div class="col-12">\
+        <label id="l_bank">Informaci\'f3n bancaria. NOMBRE DEL BANCO, #DE CUENTA Y NUMERO DE ROUTING \'95 Please provide your bank information. Name of the bank, Account # and the routing number.</label>\
+        <input required type="text" name="bank_info" placeholder="Bank Name, Account #, Routing #" />\
+        <div class="hint">Formato sugerido: Bank Name \'95 Account ###### \'95 Routing #########</div>\
+      </div>\
+\
+      <!-- Padres -->\
+      <div class="col-6">\
+        <label id="l_father">Tu pap\'e1? vive o no? que edad tiene o a que edad muri\'f3 \'95 Does your father live? If not, what age did he die?</label>\
+        <input required type="text" name="father_status" placeholder="Vive / No vive + edad" />\
+      </div>\
+\
+      <div class="col-6">\
+        <label id="l_mother">Tu mam\'e1? vive o no? que edad tiene o a que edad muri\'f3 \'95 Does your mother live? If not, what age did she die?</label>\
+        <input required type="text" name="mother_status" placeholder="Vive / No vive + edad" />\
+      </div>\
+\
+      <!-- Documentos -->\
+      <div class="col-12">\
+        <label id="l_docs">Documentos necesarios por lo menos 2: licencia, ID, pasaporte de tu pa\'eds, c\'e9dula de tu pa\'eds, residencia \'95 necessary Document at least 2 license, ID, passport, green card.</label>\
+        <div class="files" id="dropZone">\
+          <div class="drop" id="t_drop">\
+            Arrastra y suelta archivos aqu\'ed o <label for="files" style="text-decoration:underline;cursor:pointer;">haz clic para seleccionar</label>\
+          </div>\
+          <input id="files" type="file" multiple accept="*/*" />\
+          <div class="hint" id="t_file_hint">Sube hasta 5 archivos compatibles. El tama\'f1o m\'e1ximo es de 10 MB por archivo.</div>\
+          <div class="file-list" id="fileList"></div>\
+        </div>\
+      </div>\
+\
+      <!-- Consentimiento -->\
+      <div class="col-12">\
+        <div class="consent">\
+          <input id="consent" type="checkbox" required />\
+          <label for="consent" id="t_consent">\
+            Autorizo el uso de mis datos personales solo con fines de aplicaci\'f3n de la p\'f3liza solicitada. / I authorize the use of my personal data solely for the purpose of processing this policy application.\
+          </label>\
+        </div>\
+        <div class="note" id="t_privacy">\
+          Tus datos no ser\'e1n usados para ning\'fan otro fin distinto a la aplicaci\'f3n de la p\'f3liza que est\'e1s solicitando.\
+        </div>\
+      </div>\
+\
+      <!-- Captcha -->\
+      <div class="col-6">\
+        <label id="l_captcha">Verificaci\'f3n humana \'95 Human verification</label>\
+        <div class="captcha">\
+          <span id="captchaQ" class="badge">?</span>\
+          <input required type="text" name="captcha_answer" placeholder="Resultado / Result" />\
+          <button type="button" class="btn ghost" id="regenCaptcha">\uc0\u8635 </button>\
+        </div>\
+      </div>\
+\
+      <div class="col-12 sticky-actions">\
+        <div class="row" style="justify-content:flex-end">\
+          <button class="btn secondary" type="reset" id="resetBtn">Reset</button>\
+          <button class="btn primary" type="submit" id="submitBtn">Enviar / Submit</button>\
+        </div>\
+        <div class="success" id="okMsg">\uc0\u9989  Gracias, hemos recibido tu aplicaci\'f3n, nos pondremos en contacto</div>\
+        <div class="error" id="errMsg">Ocurri\'f3 un error al enviar. Verifica los campos y vuelve a intentar.</div>\
+      </div>\
+    </div>\
+  </form>\
+\
+  <div class="card">\
+    <div class="note" id="t_help">\
+      Usa <strong>N/A</strong> en cualquier campo que no aplique. Revisa que las fechas est\'e9n en formato <strong>MM/DD/YYYY</strong>.\
+    </div>\
+  </div>\
+</main>\
+\
+<footer>\
+  <div>\'a9 <span id="year"></span> \'95 Application Portal</div>\
+</footer>\
+\
+<script>\
+/* ============ PWA: manifest + service worker inlined ============ */\
+(function setupPWA()\{\
+  const manifest = \{\
+    "name": "Insurance Application",\
+    "short_name": "Application",\
+    "start_url": ".",\
+    "display": "standalone",\
+    "background_color": "#0a2a6b",\
+    "theme_color": "#0a2a6b",\
+    "icons": [\
+      \{"src":"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='192' height='192'><rect width='100%' height='100%' fill='%230a2a6b'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' font-size='90' fill='white'>A</text></svg>","sizes":"192x192","type":"image/svg+xml"\},\
+      \{"src":"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='512' height='512'><rect width='100%' height='100%' fill='%23143a8f'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' font-size='220' fill='white'>A</text></svg>","sizes":"512x512","type":"image/svg+xml"\}\
+    ]\
+  \};\
+  const manifestBlob = new Blob([JSON.stringify(manifest)], \{type:"application/json"\});\
+  const manifestURL = URL.createObjectURL(manifestBlob);\
+  document.querySelector("#dynamic-manifest").setAttribute("href", manifestURL);\
+\
+  const swCode = `\
+    const CACHE = 'app-cache-v1';\
+    const ASSETS = ['.'];\
+    self.addEventListener('install', e=>\{\
+      e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()));\
+    \});\
+    self.addEventListener('activate', e=>\{\
+      e.waitUntil(self.clients.claim());\
+    \});\
+    self.addEventListener('fetch', e=>\{\
+      const url = new URL(e.request.url);\
+      if(url.origin === location.origin)\{\
+        e.respondWith(caches.match(e.request).then(r=> r || fetch(e.request)));\
+      \}\
+    \});\
+  `;\
+  const swBlob = new Blob([swCode], \{type:"text/javascript"\});\
+  const swURL = URL.createObjectURL(swBlob);\
+  if('serviceWorker' in navigator)\{\
+    navigator.serviceWorker.register(swURL).catch(console.warn);\
+  \}\
+\})();\
+\
+/* ============ UI Text (ES/EN) ============ */\
+const i18n = \{\
+  es: \{\
+    t_title: "Aplicaci\'f3n de P\'f3liza de Vida",\
+    t_subtitle: "Completa todos los campos requeridos. Usa N/A si no aplica.",\
+    t_lang_label: "Idioma",\
+    t_beneficiaries: "Beneficiarios (hasta 3)",\
+    t_ben_hint: "A\'f1ade al menos uno (Obligatorio)",\
+    t_drop: "Arrastra y suelta archivos aqu\'ed o haz clic para seleccionar",\
+    t_file_hint: "Sube hasta 5 archivos compatibles. El tama\'f1o m\'e1ximo es de 10 MB por archivo.",\
+    t_consent: "Autorizo el uso de mis datos personales solo con fines de aplicaci\'f3n de la p\'f3liza solicitada. / I authorize the use of my personal data solely for the purpose of processing this policy application.",\
+    t_privacy: "Tus datos no ser\'e1n usados para ning\'fan otro fin distinto a la aplicaci\'f3n de la p\'f3liza que est\'e1s solicitando.",\
+    t_help: "Usa N/A en cualquier campo que no aplique. Revisa que las fechas est\'e9n en formato MM/DD/YYYY."\
+  \},\
+  en: \{\
+    t_title: "Life Insurance Application",\
+    t_subtitle: "Complete all required fields. Use N/A if a field does not apply.",\
+    t_lang_label: "Language",\
+    t_beneficiaries: "Beneficiaries (up to 3)",\
+    t_ben_hint: "Add at least one (Required)",\
+    t_drop: "Drag & drop files here or click to select",\
+    t_file_hint: "Upload up to 5 files. Max 10 MB per file.",\
+    t_consent: "I authorize the use of my personal data solely for the purpose of processing this policy application. / Autorizo el uso de mis datos personales solo con fines de aplicaci\'f3n de la p\'f3liza solicitada.",\
+    t_privacy: "Your data will not be used for any purpose other than processing your policy application.",\
+    t_help: "Use N/A where not applicable. Ensure dates follow MM/DD/YYYY."\
+  \}\
+\};\
+let lang = 'es';\
+const idsToSwap = ["t_title","t_subtitle","t_lang_label","t_beneficiaries","t_ben_hint","t_drop","t_file_hint","t_consent","t_privacy","t_help"];\
+function applyLang()\{\
+  const dict = i18n[lang];\
+  idsToSwap.forEach(id=>\{\
+    const el = document.getElementById(id);\
+    if(el && dict[id]) el.textContent = dict[id];\
+  \});\
+\}\
+document.getElementById("langBtn").addEventListener("click", ()=>\{\
+  lang = (lang === 'es') ? 'en' : 'es';\
+  applyLang();\
+\});\
+applyLang();\
+\
+/* ============ Helpers ============ */\
+const form = document.getElementById('appForm');\
+const okMsg = document.getElementById('okMsg');\
+const errMsg = document.getElementById('errMsg');\
+document.getElementById('year').textContent = new Date().getFullYear();\
+\
+/* Phone, SSN simple normalizer (allow N/A) */\
+function isNA(v)\{ return (v||'').trim().toUpperCase() === 'N/A'; \}\
+function validMMDDYYYY(v)\{\
+  const m = /^(0[1-9]|1[0-2])\\/(0[1-9]|[12][0-9]|3[01])\\/(19|20)\\d\{2\}$/.test(v);\
+  if(!m) return false;\
+  const [mm,dd,yyyy] = v.split('/');\
+  const dt = new Date(`$\{yyyy\}-$\{mm\}-$\{dd\}T12:00:00`);\
+  return (dt && dt.getMonth()+1 === +mm && dt.getDate() === +dd && dt.getFullYear() === +yyyy);\
+\}\
+\
+/* ============ Files (dropzone + preview) ============ */\
+const fileInput = document.getElementById('files');\
+const dropZone = document.getElementById('dropZone');\
+const fileList = document.getElementById('fileList');\
+let selectedFiles = [];\
+\
+function renderFiles()\{\
+  fileList.innerHTML = '';\
+  selectedFiles.forEach((f, idx)=>\{\
+    const row = document.createElement('div');\
+    row.className = 'file-item';\
+    const left = document.createElement('div');\
+    left.innerHTML = `<strong>$\{f.name\}</strong> <small>($\{(f.size/1024/1024).toFixed(2)\} MB)</small>`;\
+    const right = document.createElement('div');\
+    const rm = document.createElement('button');\
+    rm.type='button'; rm.className='btn ghost'; rm.textContent='Eliminar';\
+    rm.onclick = ()=>\{ selectedFiles.splice(idx,1); renderFiles(); \};\
+    right.appendChild(rm);\
+    row.appendChild(left); row.appendChild(right);\
+    fileList.appendChild(row);\
+  \});\
+\}\
+fileInput.addEventListener('change', (e)=>\{\
+  const files = Array.from(e.target.files||[]);\
+  for(const f of files)\{\
+    if(selectedFiles.length >= 5) break;\
+    if(f.size > 10*1024*1024)\{ alert('Archivo supera 10 MB: '+f.name); continue; \}\
+    selectedFiles.push(f);\
+  \}\
+  renderFiles();\
+  fileInput.value = '';\
+\});\
+dropZone.addEventListener('dragover', e=>\{ e.preventDefault(); dropZone.style.borderColor='#94a3b8'; \});\
+dropZone.addEventListener('dragleave', e=>\{ dropZone.style.borderColor='#cbd5e1'; \});\
+dropZone.addEventListener('drop', e=>\{\
+  e.preventDefault(); dropZone.style.borderColor='#cbd5e1';\
+  const files = Array.from(e.dataTransfer.files||[]);\
+  for(const f of files)\{\
+    if(selectedFiles.length >= 5) break;\
+    if(f.size > 10*1024*1024)\{ alert('Archivo supera 10 MB: '+f.name); continue; \}\
+    selectedFiles.push(f);\
+  \}\
+  renderFiles();\
+\});\
+\
+/* ============ Captcha ============ */\
+const captchaQ = document.getElementById('captchaQ');\
+const regenCaptcha = document.getElementById('regenCaptcha');\
+let captchaAns = 0;\
+function makeCaptcha()\{\
+  const a = Math.floor(Math.random()*41)+10; // 10-50\
+  const b = Math.floor(Math.random()*41)+10;\
+  const ops = ['+','-'];\
+  const op = ops[Math.floor(Math.random()*ops.length)];\
+  captchaAns = (op === '+') ? (a+b) : (a-b);\
+  captchaQ.textContent = `$\{a\} $\{op\} $\{b\} = ?`;\
+\}\
+regenCaptcha.addEventListener('click', makeCaptcha);\
+makeCaptcha();\
+\
+/* ============ Validation ============ */\
+function validateForm()\{\
+  // generic required check (allows "N/A")\
+  const requiredFields = form.querySelectorAll('input[required], select[required], textarea[required]');\
+  for(const el of requiredFields)\{\
+    const v = (el.value||'').trim();\
+    if(!v)\{ el.focus(); return \{ok:false,msg:'Campo requerido: '+(el.name||el.id)\}; \}\
+  \}\
+  // Specific patterns\
+  const dob = form.elements['dob'].value.trim();\
+  if(!isNA(dob) && !validMMDDYYYY(dob)) return \{ok:false,msg:'Fecha de nacimiento inv\'e1lida. Usa MM/DD/YYYY.'\};\
+  const lcd = form.elements['last_check_date'].value.trim();\
+  if(!isNA(lcd) && !validMMDDYYYY(lcd)) return \{ok:false,msg:'Fecha de \'faltimo chequeo inv\'e1lida. Usa MM/DD/YYYY.'\};\
+\
+  // At least one beneficiary (b1 required already)\
+  const b1 = form.elements['beneficiary1_full'].value.trim();\
+  if(!b1 || isNA(b1)) return \{ok:false,msg:'Debes ingresar al menos un beneficiario v\'e1lido.'\};\
+\
+  // Files count <=5 handled earlier (soft).\
+  if(selectedFiles.length < 2)\{\
+    // recordatorio de "al menos 2" seg\'fan tu texto\
+    if(!confirm('Has subido menos de 2 documentos. \'bfDeseas continuar?')) return \{ok:false,msg:'Adjunta al menos 2 documentos.'\};\
+  \}\
+\
+  // Consent\
+  if(!document.getElementById('consent').checked) return \{ok:false,msg:'Debes autorizar el uso de datos para continuar.'\};\
+\
+  // Captcha\
+  const cap = (form.elements['captcha_answer'].value||'').trim();\
+  if(String(captchaAns) !== cap)\{\
+    makeCaptcha();\
+    return \{ok:false,msg:'Captcha incorrecto. Intenta nuevamente.'\};\
+  \}\
+  return \{ok:true\};\
+\}\
+\
+/* ============ Submit ============ */\
+const WEBHOOK = "https://hook.us2.make.com/gxq21qak5afhv8kysdpk21lxhzb3em0i";\
+\
+form.addEventListener('submit', async (e)=>\{\
+  e.preventDefault();\
+  okMsg.style.display='none';\
+  errMsg.style.display='none';\
+  const v = validateForm();\
+  if(!v.ok)\{ errMsg.textContent = v.msg; errMsg.style.display='block'; return; \}\
+\
+  const fd = new FormData();\
+  // Build metadata JSON from all inputs (including selects)\
+  const data = \{\};\
+  const els = form.querySelectorAll('input, select, textarea');\
+  els.forEach(el=>\{\
+    if(el.type === 'file' || el.id === 'consent') return;\
+    data[el.name || el.id] = (el.value||'').trim();\
+  \});\
+  // include language and timestamp\
+  data['_lang'] = lang;\
+  data['_submitted_at'] = new Date().toISOString();\
+\
+  fd.append('metadata', new Blob([JSON.stringify(data)], \{type: 'application/json'\}), 'metadata.json');\
+\
+  // files\
+  selectedFiles.forEach((f)=> fd.append('files', f, f.name));\
+\
+  // POST\
+  const submitBtn = document.getElementById('submitBtn');\
+  submitBtn.disabled = true; submitBtn.textContent = (lang==='es'?'Enviando...':'Sending...');\
+  try\{\
+    const res = await fetch(WEBHOOK, \{ method:'POST', body: fd \});\
+    if(!res.ok) throw new Error('HTTP '+res.status);\
+    okMsg.style.display='block';\
+    form.reset();\
+    selectedFiles = [];\
+    renderFiles();\
+    makeCaptcha();\
+  \}catch(err)\{\
+    console.error(err);\
+    errMsg.textContent = 'No se pudo enviar. Revisa tu conexi\'f3n o intenta de nuevo.';\
+    errMsg.style.display='block';\
+  \}finally\{\
+    submitBtn.disabled = false; submitBtn.textContent = 'Enviar / Submit';\
+  \}\
+\});\
+\
+document.getElementById('resetBtn').addEventListener('click', ()=>\{\
+  okMsg.style.display='none'; errMsg.style.display='none';\
+  selectedFiles = []; renderFiles(); makeCaptcha();\
+\});\
+</script>\
+</body>\
+</html>\
+}
